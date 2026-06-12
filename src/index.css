@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+h1,
+h2,
+h3 {
+  font-family: "Fredoka", sans-serif;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+.wobble:hover {
+  animation: wobble 0.5s ease-in-out infinite;
+}
+
+@keyframes walk {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+.walk {
+  animation: walk 2s ease-in-out infinite;
+}
+
+@keyframes cloudLeft {
+  0%,
+  35% {
+    transform: translateX(0) scale(1);
+  }
+
+  100% {
+    transform: translateX(-150%) scale(1.5);
+  }
+}
+
+@keyframes cloudRight {
+  0%,
+  35% {
+    transform: translateX(0) scale(1);
+  }
+
+  100% {
+    transform: translateX(150%) scale(1.5);
+  }
+}
+
+.animate-cloud1 {
+  animation: cloudLeft 5s ease-in-out forwards;
+}
+
+.animate-cloud2 {
+  animation: cloudLeft 6s ease-in-out forwards;
+}
+
+.animate-cloud3 {
+  animation: cloudRight 5s ease-in-out forwards;
+}
+
+.animate-cloud4 {
+  animation: cloudRight 6s ease-in-out forwards;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  overflow: auto;
+}
