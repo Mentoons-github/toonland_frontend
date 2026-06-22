@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../components/BackButton";
-import FavauriteCharacterModal from "../components/Modals/FavauriteCharacterModal";
 import "../css/Character.css";
+import FavouriteCharacterModal from "../components/Modals/FavouriteCharacterModal";
 
 const Characters = () => {
   const [showFavouriteModal, setShowFavouriteModal] = useState(false);
@@ -227,7 +227,7 @@ const Characters = () => {
         </div>
       </div>
       {showFavouriteModal && (
-        <FavauriteCharacterModal onClose={() => setShowFavouriteModal(false)} />
+        <FavouriteCharacterModal onClose={() => setShowFavouriteModal(false)} />
       )}
     </div>
   );

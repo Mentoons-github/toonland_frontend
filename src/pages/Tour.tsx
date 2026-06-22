@@ -186,6 +186,35 @@ const Tour = () => {
               onClick={() => navigate(item.path)}
             />
           ))}
+          <div>
+            <div>
+              <h1
+                className="absolute text-[200px] font-black text-[#FFD93D] drop-shadow-[5px_5px_0_#421E26] rotate-12"
+                style={{
+                  right: 3800,
+                  bottom: 450,
+                  width: 1150,
+                  height: 500,
+                }}
+              >
+                Take a Tour! 
+              </h1>
+            </div>
+            <div>
+              <h1
+                className="absolute text-[200px] font-black text-[#FFD93D] drop-shadow-[5px_5px_0_#421E26]  -rotate-12"
+                style={{
+                  left: 3950,
+                  bottom: 450,
+                  width: 1150,
+                  height: 500,
+                }}
+                onClick={() => navigate("/auth/signup")}
+              >
+                Join us!
+              </h1>
+            </div>
+          </div>
         </TransformComponent>
       </TransformWrapper>
 

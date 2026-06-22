@@ -11,6 +11,10 @@ import Blog from "./pages/Blog";
 import CharacterQuiz from "./pages/Quiz/CharacterQuiz";
 import QuizIntro from "./pages/Quiz/QuizIntro";
 import QuizResult from "./pages/Quiz/QuizResult";
+import SignIn from "./pages/Auth/Sign_in";
+import SignUp from "./pages/Auth/Sign_up";
+import VerifyOtp from "./pages/Auth/Otp";
+import Profile from "./pages/Profile";
 
 const AppRouter = () => {
   return (
@@ -29,6 +33,10 @@ const AppRouter = () => {
           <Route path="/quiz/result" element={<QuizResult />} />
           <Route path="/stories" element={<Stories />} />
           <Route path="/blogs" element={<Blog />} />
+          <Route path="/auth/signup" element={<SignUp />} />
+          <Route path="/auth/signin" element={<SignIn />} />
+          <Route path="/auth/verify-otp" element={<VerifyOtp />} />
+          <Route path="/profile" element={<Profile />} />
         </Routes>
       </Suspense>
     </>

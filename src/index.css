@@ -10,6 +10,10 @@ body {
   font-family: "Nunito", sans-serif;
 }
 
+.font-auth {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+}
+
 @keyframes float {
   0%,
   100% {
