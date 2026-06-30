@@ -15,6 +15,7 @@ import SignIn from "./pages/Auth/Sign_in";
 import SignUp from "./pages/Auth/Sign_up";
 import VerifyOtp from "./pages/Auth/Otp";
 import Profile from "./pages/Profile";
+import NotFound from "./pages/NotFound";
 
 const AppRouter = () => {
   return (
@@ -37,6 +38,7 @@ const AppRouter = () => {
           <Route path="/auth/signin" element={<SignIn />} />
           <Route path="/auth/verify-otp" element={<VerifyOtp />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </>

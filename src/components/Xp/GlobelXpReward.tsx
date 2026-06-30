@@ -13,10 +13,7 @@ const GlobalXPReward = () => {
   return (
     <XPRewardModal
       isOpen
-      xpEarned={xpReward.earnedXp}
-      totalXP={xpReward.totalXp}
-      level={xpReward.level}
-      levelUp={xpReward.levelUp}
+      xpReward={xpReward}
       onClose={() => dispatch(clearXpReward())}
     />
   );

@@ -1,5 +1,23 @@
 import { useLocation, useNavigate } from "react-router-dom";
 
+const StarRow = ({ filled }: { filled: number }) => (
+  <div className="flex justify-center gap-1 mt-1">
+    {[1, 2, 3].map((n) => (
+      <span
+        key={n}
+        className={`text-2xl md:text-3xl transition-transform duration-200 ${
+          n <= filled
+            ? "drop-shadow-[0_2px_4px_rgba(255,180,0,0.6)] animate-[starPop_0.4s_ease_both]"
+            : "opacity-25 grayscale"
+        }`}
+        style={{ animationDelay: `${(n - 1) * 0.12}s` }}
+      >
+        ⭐
+      </span>
+    ))}
+  </div>
+);
+
 const QuizResult = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
@@ -12,7 +30,7 @@ const QuizResult = () => {
 
   let emoji = "😊";
   let title = "Good Job!";
-  let message = "Keep learning and keep smiling!";
+  let message = "Read again and Take Quiz again!";
   let ringColor = "#6FD3FF";
 
   if (percentage === 100) {
@@ -30,9 +48,20 @@ const QuizResult = () => {
     title = "Great Work!";
     message = "You did really well!";
     ringColor = "#FF9ECF";
+  } else if (percentage === 0) {
+    emoji = "😶";
+    title = "Well Try!";
+    message = "Read again and Take Quiz again!";
+    ringColor = "#6FD3FF";
   }
 
-  const filledStars = Math.ceil((percentage / 100) * 5);
+  const getStars = (): number => {
+    if (total === 0 || score === 0) return 0;
+    const pct = (score / total) * 100;
+    if (pct >= 80) return 3;
+    if (pct >= 50) return 2;
+    return 1;
+  };
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (percentage / 100) * circumference;
 
@@ -48,25 +77,46 @@ const QuizResult = () => {
       />
 
       {/* Floating decorations */}
-      <div className="absolute top-[6%] left-[8%] text-5xl sm:text-6xl float-slow">☁️</div>
-      <div className="absolute top-[10%] right-[8%] text-5xl sm:text-6xl float-fast">🌈</div>
-      <div className="absolute bottom-[8%] left-[6%] text-4xl sm:text-5xl float-fast">🎈</div>
-      <div className="absolute bottom-[10%] right-[10%] text-4xl sm:text-5xl float-slow">⭐</div>
+      <div className="absolute top-[6%] left-[8%] text-5xl sm:text-6xl float-slow">
+        ☁️
+      </div>
+      <div className="absolute top-[10%] right-[8%] text-5xl sm:text-6xl float-fast">
+        🌈
+      </div>
+      <div className="absolute bottom-[8%] left-[6%] text-4xl sm:text-5xl float-fast">
+        🎈
+      </div>
+      <div className="absolute bottom-[10%] right-[10%] text-4xl sm:text-5xl float-slow">
+        ⭐
+      </div>
 
       {/* ===== Card ===== */}
-      <div className="relative z-10 w-[92%] max-w-2xl max-h-[94vh] bg-[#FFF9E8] rounded-[40px] border-[8px] border-[#FFCB47] shadow-[0_10px_0_#E6A800] px-6 sm:px-10 py-6 sm:py-8 text-center overflow-y-auto">
+      <div className="relative z-10 w-[92%] max-w-3xl max-h-[94vh] bg-[#FFF9E8] rounded-[40px] border-[8px] border-[#FFCB47] shadow-[0_10px_0_#E6A800] px-4 md:px-10 py-6 sm:py-8 text-center overflow-y-auto">
         {/* Emoji + Title */}
         <div className="text-6xl sm:text-7xl emoji-pop">{emoji}</div>
-        <h1 className="text-3xl sm:text-4xl font-black text-[#5B3A8E] mt-2">{title}</h1>
-        <p className="text-base sm:text-xl font-bold text-pink-500 mt-1">{message}</p>
+        <h1 className="text-3xl sm:text-4xl font-black text-[#5B3A8E] mt-2">
+          {title}
+        </h1>
+        <p className="text-base sm:text-xl font-bold text-pink-500 mt-1">
+          {message}
+        </p>
 
         {/* Score ring + character */}
         <div className="mt-4 sm:mt-6 bg-white rounded-[28px] border-4 border-pink-300 shadow-lg p-4 sm:p-6">
-          <h2 className="text-xl sm:text-2xl font-black text-[#5B3A8E] capitalize">{character}</h2>
+          <h2 className="text-xl sm:text-2xl font-black text-[#5B3A8E] capitalize">
+            {character}
+          </h2>
 
           <div className="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto mt-3">
             <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="#F0F0F0" strokeWidth="12" />
+              <circle
+                cx="60"
+                cy="60"
+                r="54"
+                fill="none"
+                stroke="#F0F0F0"
+                strokeWidth="12"
+              />
               <circle
                 cx="60"
                 cy="60"
@@ -81,23 +131,17 @@ const QuizResult = () => {
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl sm:text-3xl font-black text-[#FF5DA2]">{score}/{total}</span>
-              <span className="text-xs sm:text-sm font-bold text-gray-500">{percentage}%</span>
+              <span className="text-2xl sm:text-3xl font-black text-[#FF5DA2]">
+                {score}/{total}
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-gray-500">
+                {percentage}%
+              </span>
             </div>
           </div>
 
           {/* Stars */}
-          <div className="flex justify-center gap-1 sm:gap-2 mt-3 text-3xl sm:text-4xl">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <span
-                key={i}
-                className={i < filledStars ? "star-pop" : ""}
-                style={{ animationDelay: `${i * 0.15}s` }}
-              >
-                {i < filledStars ? "⭐" : "☆"}
-              </span>
-            ))}
-          </div>
+          <StarRow filled={getStars()} />
         </div>
 
         {/* Buttons */}
@@ -123,7 +167,6 @@ const QuizResult = () => {
             🏠 Home
           </button>
         </div>
-
       </div>
 
       <style>{`

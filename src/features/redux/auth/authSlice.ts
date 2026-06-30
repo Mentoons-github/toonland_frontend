@@ -9,7 +9,6 @@ import {
 import type { XpData } from "../../../Types/xpTypes";
 
 type AuthState = {
-  user: null;
   loading: boolean;
   error: string | null | undefined;
   sendOtpError: string | null | undefined;
@@ -22,7 +21,6 @@ type AuthState = {
 };
 
 const initialState: AuthState = {
-  user: null,
   loading: false,
   error: null,
   sendOtpError: null,
@@ -39,7 +37,6 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     resetAuthSlice: (state) => {
-      state.user = null;
       state.loading = false;
       state.error = null;
       state.success = false;
@@ -117,17 +114,15 @@ const authSlice = createSlice({
       })
 
       //logout
-      .addCase(logoutThunk.fulfilled, (state) => {
-        state.user = null;
-        state.success = true;
-        state.loading = false;
-        state.error = null;
-        state.logoutSuccess = true;
-      })
       .addCase(logoutThunk.pending, (state) => {
         state.loading = true;
         state.error = null;
         state.logoutSuccess = false;
+      })
+      .addCase(logoutThunk.fulfilled, (state) => {
+        state.loading = false;
+        state.error = null;
+        state.logoutSuccess = true;
       })
       .addCase(logoutThunk.rejected, (state, action) => {
         state.loading = false;

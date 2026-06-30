@@ -1,6 +1,9 @@
 /* eslint-disable react-hooks/purity */
+import { XP_MESSAGES } from "../../constants/xpConstants";
 import "../../css/xpModal.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import XPGuideModal from "./XpGuideModal";
+import type { XpData } from "../../Types/xpTypes";
 
 const XP_PER_LEVEL = 1000;
 
@@ -13,27 +16,25 @@ function getXPToNext(totalXP: number) {
 
 type Props = {
   isOpen: boolean;
-  xpEarned: number;
-  totalXP: number;
-  level: number;
-  levelUp: boolean;
+  xpReward: XpData;
   onClose: () => void;
 };
 
-const XPRewardModal = ({
-  isOpen,
-  xpEarned,
-  totalXP,
-  level,
-  levelUp,
-  onClose,
-}: Props) => {
+const XPRewardModal = ({ isOpen, xpReward, onClose }: Props) => {
   const overlayRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
 
-  const xpInLevel = getXPInLevel(totalXP);
-  const xpToNext = getXPToNext(totalXP);
+  const xpInLevel = getXPInLevel(xpReward.totalXp);
+  const xpToNext = getXPToNext(xpReward.totalXp);
   const fillPct = Math.min((xpInLevel / XP_PER_LEVEL) * 100, 100);
+  const [showGuide, setShowGuide] = useState<boolean>(false);
+
+  const actionData = XP_MESSAGES[
+    xpReward.action as keyof typeof XP_MESSAGES
+  ] || {
+    title: "XP Reward",
+    icon: "⭐",
+  };
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -49,7 +50,7 @@ const XPRewardModal = ({
     bar.style.width = "0%";
 
     const timer = setTimeout(() => {
-      if (levelUp) {
+      if (xpReward.levelUp) {
         // fill to 100% → flash → reset to remainder
         bar.style.transition = "width 1.1s cubic-bezier(.22,1,.36,1)";
         bar.style.width = "100%";
@@ -64,7 +65,7 @@ const XPRewardModal = ({
     }, 600);
 
     return () => clearTimeout(timer);
-  }, [isOpen, levelUp, fillPct]);
+  }, [isOpen, xpReward.levelUp, fillPct]);
 
   if (!isOpen) return null;
 
@@ -109,6 +110,14 @@ const XPRewardModal = ({
           animation: "popIn 0.45s cubic-bezier(.36,1.6,.5,1) both",
         }}
       >
+        <button
+          onClick={() => setShowGuide(true)}
+          className="absolute top-4 right-5 w-10 h-10 rounded-full
+             bg-yellow-300 border-2 border-yellow-500
+             text-xl hover:scale-110 transition"
+        >
+          🎁
+        </button>
         {/* Star badge */}
         <div
           className="absolute left-1/2 flex items-center justify-center rounded-full"
@@ -126,7 +135,7 @@ const XPRewardModal = ({
         </div>
 
         {/* Level-up banner */}
-        {levelUp && (
+        {xpReward.levelUp && (
           <div
             className="flex items-center justify-center gap-2 rounded-full mt-5"
             style={{
@@ -163,7 +172,22 @@ const XPRewardModal = ({
             textShadow: "2px 3px 0 #C4B5FD",
           }}
         >
-          {levelUp ? "Level Up!! 🚀" : "Awesome!!"}
+          {xpReward.levelUp ? "Level Up!! 🚀" : "Awesome!!"}
+        </h2>
+
+        <h2
+          className=" font-extrabold"
+          style={{
+            fontFamily: "'Baloo 2', cursive",
+            fontSize: "18px",
+            color: "#FF6F02",
+            textShadow: "1px 2px 0 #C4B5FD",
+          }}
+        >
+          {actionData.icon} {actionData.title}{" "}
+          {actionData.title === "Quiz Completed" && (
+            <span className="text-[#72c810]">({xpReward.characterName})</span>
+          )}
         </h2>
 
         <p
@@ -188,7 +212,7 @@ const XPRewardModal = ({
             animation: "xpBounce 0.7s 0.4s cubic-bezier(.36,1.8,.5,1) both",
           }}
         >
-          +{xpEarned} <span style={{ fontSize: "26px" }}>XP</span>
+          +{xpReward.earnedXp} <span style={{ fontSize: "26px" }}>XP</span>
         </div>
 
         {/* Stats */}
@@ -209,7 +233,7 @@ const XPRewardModal = ({
                 color: "#5B21B6",
               }}
             >
-              {totalXP}
+              {xpReward.totalXp}
             </span>
             <span
               style={{
@@ -242,7 +266,7 @@ const XPRewardModal = ({
                 color: "#5B21B6",
               }}
             >
-              {level}
+              {xpReward.level}
             </span>
             <span
               style={{
@@ -272,9 +296,9 @@ const XPRewardModal = ({
                 letterSpacing: "0.5px",
               }}
             >
-              {levelUp
-                ? `🎉 Level ${level} Unlocked!`
-                : `Progress to Level ${level + 1}`}
+              {xpReward.levelUp
+                ? `🎉 Level ${xpReward.level} Unlocked!`
+                : `Progress to Level ${xpReward.level + 1}`}
             </span>
             <span
               style={{
@@ -298,7 +322,9 @@ const XPRewardModal = ({
           >
             <div
               ref={barRef}
-              className={levelUp ? "xp-bar-fill levelup-flash" : "xp-bar-fill"}
+              className={
+                xpReward.levelUp ? "xp-bar-fill levelup-flash" : "xp-bar-fill"
+              }
               style={{
                 height: "100%",
                 borderRadius: "50px",
@@ -322,7 +348,7 @@ const XPRewardModal = ({
               />
             </div>
           </div>
-          {!levelUp && (
+          {!xpReward.levelUp && (
             <p
               style={{
                 fontFamily: "'Nunito', sans-serif",
@@ -353,6 +379,12 @@ const XPRewardModal = ({
         >
           Keep Going! 🎉
         </button>
+        {showGuide && (
+          <XPGuideModal
+            isOpen={showGuide}
+            onClose={() => setShowGuide(false)}
+          />
+        )}
       </div>
     </div>
   );

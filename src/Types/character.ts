@@ -8,6 +8,7 @@ export type Character = {
 };
 
 export type Avatar = {
+  id?: string;
   name: string;
   animal: string;
   image: string;

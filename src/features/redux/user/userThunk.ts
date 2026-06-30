@@ -45,10 +45,10 @@ export const addFavouriteCharacterThunk = createAsyncThunk<
 >("user/addFavouriteCharacter", async (characterId, { rejectWithValue }) => {
   try {
     const res = await addFavouriteCharactersApi(characterId);
-    console.log(res,'reeesssss')
     return res.data;
   } catch (err) {
     const error = err as AxiosError<{ message: string }>;
+    
     return rejectWithValue(
       error?.response?.data?.message || "Failed to add favourite character",
     );

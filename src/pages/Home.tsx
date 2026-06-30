@@ -6,6 +6,8 @@ import "../css/Home.css";
 import * as LottieModule from "lottie-react";
 import ChooseAvatharModal from "../components/Modals/ChooseAvatarModal";
 import { useAppSelector } from "../hooks/reduxHooks";
+import ColoringBookModal from "../components/Modals/ColoringBookModal";
+import { avatars } from "../constants/avatar";
 
 const Lottie = (
   LottieModule as unknown as {
@@ -32,6 +34,7 @@ const Home = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [flipCard, setFlipCard] = useState(false);
+  const [showBookModal, setShowBookModal] = useState(false);
   const location = useLocation();
   const { user } = useAppSelector((state) => state.user);
   const [avatarModalOpen, setAvatarModalOpen] = useState(
@@ -64,6 +67,8 @@ const Home = () => {
     setIsPlaying(!isPlaying);
   };
 
+  const avatar = avatars.find((ava) => ava.id === user?.avatar);
+
   return (
     <div
       className="min-h-screen bg-cover bg-center lg:px-10 px-2 pt-2 relative"
@@ -79,7 +84,7 @@ const Home = () => {
       <Lottie
         animationData={FifiAnimation}
         loop={true}
-        className=" hidden md:block absolute lg:top-36 lg:left-56 md:left-40 md:bottom-0 w-60"
+        className=" hidden md:block absolute lg:top-36 lg:left-56 md:left-40 md:bottom-0 lg:bottom-auto w-60"
       />
       <img
         src="/characters/nala.png"
@@ -91,11 +96,11 @@ const Home = () => {
       />
       <img
         src="/characters/lulu.png"
-        className="hidden md:block absolute lg:bottom-2/3 md:top-12 md:right-0 lg:right-10 w-40 hover:scale-110 transition"
+        className="hidden md:block absolute lg:bottom-2/3 md:top-16 lg:top-24 md:right-0 lg:right-10 w-40 hover:scale-110 transition"
       />
       <img
         src="/characters/stella bella.png"
-        className="hidden md:block absolute lg:top-52 md:top-6 left-10 w-40 hover:scale-110 transition z-10"
+        className="hidden md:block absolute lg:top-52 md:top-60 left-10 w-40 hover:scale-110 transition z-10"
       />
       <img
         src="/characters/nubby.png"
@@ -145,7 +150,7 @@ const Home = () => {
           </div>
           <div className="text-center mb-4 hidden md:block">
             <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-[#ffde59] drop-shadow-[4px_4px_0px_#000]">
-              Welcome To Toonland
+              Toonland Welcomes You
             </h1>
 
             <p className="text-lg md:text-xl lg:text-2xl text-[#E22754] font-bold">
@@ -154,11 +159,25 @@ const Home = () => {
           </div>
           <div className="flex">
             {user ? (
-              <div>
+              <div className="flex  gap-3">
+                <div>
+                  <button
+                    onClick={() => setShowBookModal(true)}
+                    className=" font-bold relative bg-[#95E1D3] border-[4px] border-[#421E26] rounded-[20px] px-4 py-2 shadow-[4px_4px_0px_#421E26] hover:-translate-y-1 transition-all"
+                  >
+                    📚 FREE
+                    <br />
+                    Coloring Book
+                    <span className="absolute -top-2 -right-2 animate-pulse">
+                      ✨
+                    </span>
+                  </button>
+                </div>
+
                 <img
-                  src={user.avatar || "/characters/default_avatar.png"}
-                  alt="Info"
-                  className="w-10 h-10 lg:h-14 lg:w-14 rounded-full cursor-pointer hover:scale-110 transition-all duration-300 bg-gradient-to-r from-blue-400 to-cyan-400"
+                  src={avatar?.image || "/characters/default_avatar.png"}
+                  alt=""
+                  className="w-10 h-10 lg:h-14 lg:w-14 bg-linear-to-r from-blue-400 to-cyan-400 rounded-full cursor-pointer hover:scale-110 transition-all duration-300"
                   onClick={() => navigate("/profile")}
                 />
               </div>
@@ -177,7 +196,7 @@ const Home = () => {
                 </button>
                 <div className="relative group ">
                   {/* Hover Content */}
-                  <div className="absolute right-5 top-20 -translate-y-1/2 flex items-center  opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 ">
+                  <div className="absolute right-5 top-20 -translate-y-1/2 flex items-center  opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 z-50">
                     <div className="bg-[#FFF8D6] flex items-center justify-center w-44 h-60 mt-20 -mr-5 border-3 border-[#421E26] rounded -rotate-12 shadow-[5px_5px_0px_#421E26] z-10">
                       <img
                         src="/common/coloring_book.png"
@@ -277,7 +296,7 @@ const Home = () => {
           />
 
           <div
-            className="relative w-[200px] h-[250px] md:w-[300px] md:h-[350px] cursor-pointer perspective-[1200px]"
+            className="relative w-[200px] h-[250px] md:w-[300px] md:h-[340px] cursor-pointer perspective-[1200px]"
             onClick={() => setFlipCard(!flipCard)}
           >
             <div
@@ -312,28 +331,6 @@ const Home = () => {
               </div>
             </div>
           </div>
-
-          {/* <div className=" bg-gradient-to-b from-[#FFF8D6] to-[#FFE6A7] rounded-[35px] border-[5px] border-[#421E26] p-6 max-w-2xl shadow-[8px_8px_0px_#421E26] text-center hover:scale-105 transition-all duration-300">
-            <div className="text-6xl mb-3 "></div>
-
-            <h2 className="text-4xl font-bold text-[#E22754] leading-tight">
-              🎙️ Child Voice Over <br />
-              <span className=" text-[#F6BD22]"> Artist</span>
-              <span className=" text-[#421E26]"> Needed!</span>
-            </h2>
-
-            <p className="mt-5 text-lg font-semibold text-[#421E26] leading-relaxed">
-              🎭 Become the voice of your favourite Toonland character!
-              <br />
-              <span className="text-[#E22754] font-bold">
-                Record & Share your magical voice with us!
-              </span>
-            </p>
-
-            <button className="mt-6 animate-pulse bg-[#FF8FAB] hover:bg-[#FF6B93] border-[4px] border-[#421E26] rounded-full px-8 py-3 text-xl font-bold text-white shadow-[5px_5px_0px_#421E26] hover:-translate-y-1 transition-all duration-300">
-              🌟 Apply Now
-            </button>
-          </div> */}
         </div>
       </div>
       {openMeme && (
@@ -366,6 +363,9 @@ const Home = () => {
             });
           }}
         />
+      )}
+      {showBookModal && (
+        <ColoringBookModal onClose={() => setShowBookModal(false)} />
       )}
     </div>
   );

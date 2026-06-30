@@ -11,6 +11,7 @@ import type {
   RegisterPayload,
   RegisterResponse,
 } from "../../../Types/authTypes";
+import { clearUser } from "../user/userSlice";
 
 //register
 export const registerUserThunk = createAsyncThunk<
@@ -84,9 +85,10 @@ export const logoutThunk = createAsyncThunk<
   void,
   void,
   { rejectValue: string }
->("user/logout", async (_, { rejectWithValue }) => {
+>("user/logout", async (_, { dispatch, rejectWithValue }) => {
   try {
     await logoutApi();
+    dispatch(clearUser());
   } catch (err) {
     const error = err as AxiosError<{ message: string }>;
     rejectWithValue(error?.response?.data?.message || "Failed to logout");

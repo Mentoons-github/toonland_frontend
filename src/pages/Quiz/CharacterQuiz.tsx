@@ -1,7 +1,13 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { QUIZDATA } from "../../constants/quizData";
-import { useState } from "react";
+// import { QUIZDATA } from "../../constants/quizData";
+import { useEffect, useState } from "react";
 import BackButton from "../../components/BackButton";
+import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
+import {
+  getSingleQuizThunk,
+  submitQuizThunk,
+} from "../../features/redux/quiz/quizThunk";
+import { setXpReward } from "../../features/redux/user/userSlice";
 
 const OPTION_THEMES = [
   { bg: "#FF8FAB", emoji: "🎈" },
@@ -14,34 +20,66 @@ const CharacterQuiz = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const quiz = QUIZDATA.find((item) => item.id === Number(id));
+  const dispatch = useAppDispatch();
+  const { singleQuiz } = useAppSelector((state) => state.quiz);
+
+  useEffect(() => {
+    dispatch(getSingleQuizThunk(id as string));
+  }, []);
+
+  // const quiz = QUIZDATA.find((item) => item._id === id);
 
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState("");
 
-  const question = quiz?.questions[index];
+  const question = singleQuiz?.questions[index];
 
-  if (!quiz) {
+  if (!singleQuiz) {
     return <div>Quiz not found</div>;
   }
 
   const handleAnswer = (option: string) => {
     setSelected(option);
 
-    if (option === question?.answer) {
-      setScore(score + 1);
+    const isCorrect = option === question?.answer;
+
+    if (isCorrect) {
+      setScore((prev) => prev + 1);
     }
 
-    setTimeout(() => {
-      if (index === quiz?.questions?.length - 1) {
-        navigate("/quiz/result", {
-          state: {
-            score: option === question?.answer ? score + 1 : score,
-            total: quiz?.questions.length,
-            character: quiz?.name,
-          },
-        });
+    setTimeout(async () => {
+      if (index === singleQuiz.questions.length - 1) {
+        const finalScore = isCorrect ? score + 1 : score;
+
+        try {
+          const response = await dispatch(
+            submitQuizThunk({
+              quizId: id as string,
+              score: finalScore,
+            }),
+          ).unwrap();
+
+          // Store XP reward globally if returned
+          if (response?.xp) {
+            dispatch(
+              setXpReward({
+                ...response.xp,
+                characterName: singleQuiz.name,
+              }),
+            );
+          }
+
+          navigate("/quiz/result", {
+            state: {
+              score: finalScore,
+              total: singleQuiz.questions.length,
+              character: singleQuiz.name,
+            },
+          });
+        } catch (error) {
+          console.error("Quiz submission failed:", error);
+        }
       } else {
         setIndex(index + 1);
         setSelected("");
@@ -92,13 +130,13 @@ const CharacterQuiz = () => {
         {/* Character name ribbon */}
         <div className="ribbon">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.15)]">
-            {quiz?.name}
+            {singleQuiz?.name}
           </h1>
         </div>
 
         {/* Progress dots */}
         <div className="flex gap-2 mt-4 mb-4">
-          {quiz?.questions.map((_, i) => (
+          {singleQuiz?.questions.map((_, i) => (
             <div
               key={i}
               className={`h-3 sm:h-4 rounded-full transition-all duration-300 ${

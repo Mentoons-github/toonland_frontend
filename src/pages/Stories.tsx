@@ -1,10 +1,9 @@
-import BackButton from "../components/BackButton";
+import ComingSoon from "../components/ComingSoon";
 
 const Stories = () => {
   return (
     <div>
-      <BackButton />
-      Stories
+      <ComingSoon />
     </div>
   );
 };

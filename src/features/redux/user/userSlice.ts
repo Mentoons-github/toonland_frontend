@@ -10,6 +10,7 @@ import type { XpData } from "../../../Types/xpTypes";
 type AuthState = {
   user: User | null;
   loading: boolean;
+  userFetchError: string | null | undefined;
   error: string | null | undefined;
   success: boolean;
   message: string;
@@ -19,6 +20,7 @@ type AuthState = {
 const initialState: AuthState = {
   user: null,
   loading: false,
+  userFetchError: null,
   error: null,
   success: false,
   message: "",
@@ -37,18 +39,21 @@ const userSlice = createSlice({
       state.xpReward = null;
     },
     resetUserSlice: (state) => {
-      state.user = null;
       state.loading = false;
       state.error = null;
       state.success = false;
       state.message = "";
+      state.userFetchError = null;
+    },
+    clearUser: (state) => {
+      state.user = null;
     },
   },
   extraReducers: (builder) => {
     // get user
     builder.addCase(getUserThunk.pending, (state) => {
       state.loading = true;
-      state.error = null;
+      state.userFetchError = null;
     });
     builder.addCase(getUserThunk.fulfilled, (state, action) => {
       state.loading = false;
@@ -59,7 +64,7 @@ const userSlice = createSlice({
     });
     builder.addCase(getUserThunk.rejected, (state, action) => {
       state.loading = false;
-      state.error = action.payload;
+      state.userFetchError = action.payload;
     });
 
     // add avatar
@@ -102,4 +107,5 @@ const userSlice = createSlice({
 });
 
 export default userSlice.reducer;
-export const { resetUserSlice, setXpReward, clearXpReward } = userSlice.actions;
+export const { resetUserSlice, setXpReward, clearXpReward, clearUser } =
+  userSlice.actions;
