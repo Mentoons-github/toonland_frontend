@@ -188,7 +188,7 @@ const Quiz = () => {
                       }}
                     >
                       <img
-                        src={item.image}
+                        src={item.image[0]}
                         alt={item.name}
                         className="w-24 h-24 md:w-36 md:h-36 object-contain group-hover:scale-110 transition-transform duration-300"
                       />

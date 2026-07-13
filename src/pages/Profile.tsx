@@ -10,6 +10,9 @@ import { getUserXpPointHistoryThunk } from "../features/redux/xpPoints/xpPointTh
 import XpHistoryModal from "../components/Modals/XpHistoryModal";
 import LogoutModal from "../components/Modals/LogoutModal";
 import { avatars } from "../constants/avatar";
+import { BiCheck, BiPencil, BiX } from "react-icons/bi";
+import { editUserNameThunk } from "../features/redux/user/userThunk";
+import { showErrorToast, showSuccessToast } from "../utils/toast";
 
 const XP_PER_LEVEL = 1000;
 
@@ -18,12 +21,30 @@ const Profile = () => {
   const [favouriteModalOpen, setFavouriteModalOpen] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const { logoutSuccess } = useAppSelector((state) => state.auth);
+  const { userEditLoading } = useAppSelector((state) => state.user);
   const navigate = useNavigate();
   const { user } = useAppSelector((state) => state.user);
   const { userXpHistroy } = useAppSelector((state) => state.xp_points);
   const [showHistory, setShowHistory] = useState<boolean>(false);
   const [logoutModal, setLogoutModal] = useState<boolean>(false);
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [editedName, setEditedName] = useState(user?.userName || "");
 
+  const handleEditName = () => {
+    setEditedName(user?.userName ?? "");
+    setIsEditingName(true);
+  };
+
+  const handleSaveName = async () => {
+    const result = await dispatch(editUserNameThunk(editedName));
+
+    if (editUserNameThunk.fulfilled.match(result)) {
+      showSuccessToast("Amazing", result.payload);
+      setIsEditingName(false);
+    } else {
+      showErrorToast("Oops", result.payload as string);
+    }
+  };
   useEffect(() => {
     dispatch(getUserXpPointHistoryThunk());
   }, []);
@@ -81,9 +102,9 @@ const Profile = () => {
             </button>
           </div>
 
-          <div className="absolute left-4 md:left-8 top-10 md:top-14 flex items-center gap-3 md:gap-8 w-[calc(100%-64px)]">
+          <div className="absolute left-4 md:left-8 top-10 md:top-14 flex items-center gap-3 md:gap-8 w-[calc(100%-30px)] md:w-[calc(100%-64px)] ">
             {/* Avatar */}
-            <div className="relative flex-shrink-0">
+            <div className="relative shrink-0">
               <div className="group cursor-pointer">
                 <img
                   src={avatar?.image || "/characters/default_avatar.png"}
@@ -107,12 +128,61 @@ const Profile = () => {
             </div>
 
             {/* User Details */}
-            <div className="flex-1 text-white mt-10 pt-4">
-              <div className="flex justify-between">
-                <h1 className="text-5xl font-black">
-                  {user?.userName || "Fifi"}
-                </h1>
-                <div className="flex items-center justify-end gap-3 mt-2">
+            <div className="flex-1 text-white mt-10 pt-4 ">
+              <div className="flex justify-between  ">
+                <div className="flex items-center gap-3">
+                  {isEditingName ? (
+                    <>
+                      <input
+                        value={editedName}
+                        onChange={(e) => setEditedName(e.target.value)}
+                        className="bg-white w-2/3 text-black rounded-lg px-1 md:px-3 py- text- md:text-2xl font-bold outline-none border-2 border-yellow-400"
+                        autoFocus
+                      />
+
+                      {userEditLoading ? (
+                        <div className="flex items-center justify-center">
+                          <div className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></div>
+                        </div>
+                      ) : (
+                        <div className="flex gap-2">
+                          <button
+                            onClick={handleSaveName}
+                            className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center transition"
+                          >
+                            <BiCheck className="text-white text-xl" />
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              setEditedName(user?.userName || "");
+                              setIsEditingName(false);
+                            }}
+                            className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center transition"
+                          >
+                            <BiX className="text-white text-xl" />
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <h1 className="text-xl md:text-4xl  font-black">
+                        {user?.userName || "Fifi"}
+                      </h1>
+
+                      <button
+                        onClick={handleEditName}
+                        className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"
+                      >
+                        <BiPencil className="text-white text-sm md:text-lg" />
+                      </button>
+                    </>
+                  )}
+                </div>
+                <div
+                  className={`flex items-center justify-end gap-3 ${isEditingName ? "hidden lg:block" : ""}`}
+                >
                   <button
                     onClick={() => setShowHistory(true)}
                     className="bg-[#FFD93D] hover:scale-105 transition border-4 border-white shadow-lg rounded-full px-2 md:px-5 py-1 md:py-2 text-xs md:text-base font-black text-[#5B2C6F]"
@@ -123,7 +193,7 @@ const Profile = () => {
               </div>
 
               {/* XP bar */}
-              <div className="md:mt-4">
+              <div className="lg:mt-4 ">
                 <div className="flex justify-between items-center mb-1.5">
                   <span className="text-sm font-bold text-yellow-200">
                     Level {level} → {level + 1}
@@ -289,6 +359,7 @@ const Profile = () => {
         <LogoutModal
           onCancel={() => setLogoutModal(false)}
           onConfirm={() => dispatch(logoutThunk())}
+          favCharacter={favouriteCharacters}
         />
       )}
     </div>

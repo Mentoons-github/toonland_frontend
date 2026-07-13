@@ -7,6 +7,7 @@ export const CHARACTERS: Character[] = [
     animal: "Puppy",
     intelligence: "Interpersonal",
     image: "/characters/fifi.png",
+    sadImage: "/characters/fifi_sad.png",
     cardImage: "/characters/character cards-09.png",
   },
   {
@@ -15,6 +16,7 @@ export const CHARACTERS: Character[] = [
     animal: "Panda",
     intelligence: "Naturalistic",
     image: "/characters/tubby.png",
+    sadImage: "/characters/tubby_sad.png",
     cardImage: "/characters/character cards-10.png",
   },
   {
@@ -23,6 +25,7 @@ export const CHARACTERS: Character[] = [
     animal: "Nightingale",
     intelligence: "Musical",
     image: "/characters/lulu.png",
+    sadImage: "/characters/lulu_sad.png",
     cardImage: "/characters/character cards-11.png",
   },
   {
@@ -31,6 +34,7 @@ export const CHARACTERS: Character[] = [
     animal: "Parrot",
     intelligence: "Linguistic",
     image: "/characters/toto.png",
+    sadImage: "/characters/toto_sad.png",
     cardImage: "/characters/character cards-12.png",
   },
   {
@@ -39,6 +43,7 @@ export const CHARACTERS: Character[] = [
     animal: "Bear",
     intelligence: "Logical-Mathematical",
     image: "/characters/kuma.png",
+    sadImage: "/characters/kuma_sad.png",
     cardImage: "/characters/character cards-13.png",
   },
   {
@@ -47,6 +52,7 @@ export const CHARACTERS: Character[] = [
     animal: "Meerkat",
     intelligence: "Interpersonal",
     image: "/characters/rio.png",
+    sadImage: "/characters/rio_sad.png",
     cardImage: "/characters/character cards-14.png",
   },
   {
@@ -55,6 +61,7 @@ export const CHARACTERS: Character[] = [
     animal: "Beaver",
     intelligence: "Spatial",
     image: "/characters/nala.png",
+    sadImage: "/characters/nala_sad.png",
     cardImage: "/characters/character cards-15.png",
   },
   {
@@ -63,6 +70,7 @@ export const CHARACTERS: Character[] = [
     animal: "Fox",
     intelligence: "Existential",
     image: "/characters/stella bella.png",
+    sadImage: "/characters/stella_sad.png",
     cardImage: "/characters/character cards-16.png",
   },
   {
@@ -71,6 +79,7 @@ export const CHARACTERS: Character[] = [
     animal: "Rabbit",
     intelligence: "Body-Kinesthetic",
     image: "/characters/nubby.png",
+    sadImage: "/characters/nubby_sad.png",
     cardImage: "/characters/character cards-17.png",
   },
 ];

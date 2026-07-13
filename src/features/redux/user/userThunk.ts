@@ -1,5 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { addAvatarApi, addFavouriteCharactersApi, getUserApi } from "./userApi";
+import {
+  addAvatarApi,
+  addFavouriteCharactersApi,
+  editUserNameApi,
+  getUserApi,
+} from "./userApi";
 import type { AxiosError } from "axios";
 import type { User } from "../../../Types/userTypes";
 import type { XpData } from "../../../Types/xpTypes";
@@ -17,6 +22,23 @@ export const getUserThunk = createAsyncThunk<
     const error = err as AxiosError<{ message: string }>;
     return rejectWithValue(
       error?.response?.data?.message || "Failed to get user",
+    );
+  }
+});
+
+// edit user name
+export const editUserNameThunk = createAsyncThunk<
+  string,
+  string,
+  { rejectValue: string }
+>("user/userName", async (newUserName, { rejectWithValue }) => {
+  try {
+    const res = await editUserNameApi(newUserName);
+    return res.data.message;
+  } catch (err) {
+    const error = err as AxiosError<{ message: string }>;
+    return rejectWithValue(
+      error?.response?.data?.message || "Failed to edit name",
     );
   }
 });
@@ -48,7 +70,7 @@ export const addFavouriteCharacterThunk = createAsyncThunk<
     return res.data;
   } catch (err) {
     const error = err as AxiosError<{ message: string }>;
-    
+
     return rejectWithValue(
       error?.response?.data?.message || "Failed to add favourite character",
     );

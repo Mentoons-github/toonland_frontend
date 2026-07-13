@@ -6,7 +6,6 @@ const GlobalXPReward = () => {
   const dispatch = useAppDispatch();
 
   const { xpReward } = useAppSelector((state) => state.user);
-  console.log(xpReward, "rewarddddd");
 
   if (!xpReward) return null;
 

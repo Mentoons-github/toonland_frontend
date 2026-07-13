@@ -17,7 +17,7 @@ function App() {
   }, [user, dispatch]);
   return (
     <BrowserRouter>
-      <Toaster closeButton richColors />
+      <Toaster position="top-right" richColors closeButton />
       <GlobalXPReward />
       <AppRouter />
     </BrowserRouter>

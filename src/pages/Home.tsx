@@ -154,7 +154,7 @@ const Home = () => {
             </h1>
 
             <p className="text-lg md:text-xl lg:text-2xl text-[#E22754] font-bold">
-              Land Of Stroies
+              The Land Of Stroies
             </p>
           </div>
           <div className="flex">
@@ -163,7 +163,7 @@ const Home = () => {
                 <div>
                   <button
                     onClick={() => setShowBookModal(true)}
-                    className=" font-bold relative bg-[#95E1D3] border-[4px] border-[#421E26] rounded-[20px] px-4 py-2 shadow-[4px_4px_0px_#421E26] hover:-translate-y-1 transition-all"
+                    className="text-sm md:text-base font-bold relative  md:space-y-0 bg-[#95E1D3] border-[3px] md:border-[4px] border-[#421E26] rounded-[10px] md:rounded-[20px] px-3 md:px-4 py-1 md:py-2 shadow-[4px_4px_0px_#421E26] hover:-translate-y-1 transition-all"
                   >
                     📚 FREE
                     <br />

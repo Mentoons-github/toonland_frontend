@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { CHARACTERS } from "../../constants/characters";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { addFavouriteCharacterThunk } from "../../features/redux/user/userThunk";
-import { toast } from "sonner";
 import { resetUserSlice } from "../../features/redux/user/userSlice";
+import { showErrorToast, showSuccessToast } from "../../utils/toast";
 
 type Props = {
   onClose: () => void;
@@ -19,15 +19,25 @@ const FavouriteCharacterModal = ({ onClose, alreadySelected }: Props) => {
     (state) => state.user,
   );
 
+  const hasChanges = (() => {
+    const original = [...(alreadySelected ?? [])]
+      .filter((id): id is string => !!id)
+      .sort();
+
+    const current = [...selectedCharacters].sort();
+
+    return JSON.stringify(original) !== JSON.stringify(current);
+  })();
 
   useEffect(() => {
     if (success) {
-      toast.success(message);
+      showSuccessToast("Wow!", message);
       dispatch(resetUserSlice());
       onClose();
     }
     if (error) {
-      toast.error(error);
+      showErrorToast("Oops!", error);
+      dispatch(resetUserSlice());
     }
   }, [dispatch, error, message, onClose, success]);
 
@@ -122,8 +132,9 @@ const FavouriteCharacterModal = ({ onClose, alreadySelected }: Props) => {
               </button>
 
               <button
-                className="bg-green-500 text-white px-4 py-2 md:px-8 md:py-3 rounded-2xl lg:rounded-full text-xl font-bold hover:scale-110 transition-all duration-300"
+                className="bg-green-500 disabled:bg-green-200 text-white px-4 py-2 md:px-8 md:py-3 rounded-2xl lg:rounded-full text-xl font-bold hover:scale-110 transition-all duration-300"
                 onClick={onSave}
+                disabled={!hasChanges}
               >
                 {loading ? "Saving..." : "Save ⭐"}
               </button>

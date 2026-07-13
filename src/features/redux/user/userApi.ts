@@ -5,6 +5,11 @@ export const getUserApi = () => {
   return apiClient.get("/user/me");
 };
 
+// edit user name\
+export const editUserNameApi = (newUserName: string) => {
+  return apiClient.patch("/user/userName", { newUserName });
+};
+
 // add avatar
 export const addAvatarApi = (avatarUrl: string) => {
   return apiClient.patch("/user/avatar", { avatar: avatarUrl });

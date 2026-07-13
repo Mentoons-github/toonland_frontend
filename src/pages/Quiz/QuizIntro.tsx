@@ -17,7 +17,6 @@ const QuizIntro = () => {
   const dispatch = useAppDispatch();
   const { singleQuiz } = useAppSelector((state) => state.quiz);
 
-
   useEffect(() => {
     dispatch(getSingleQuizThunk(id as string));
   }, []);
@@ -97,8 +96,8 @@ const QuizIntro = () => {
             const image = (
               <div className="hidden md:block flex-shrink-0">
                 <img
-                  src={singleQuiz.image}
-                  alt={singleQuiz?.name}
+                  src={singleQuiz.image[index % singleQuiz.image.length]}
+                  alt={`${singleQuiz?.name}-${index}`}
                   className="w-28 sm:w-44 md:w-56 object-contain"
                 />
               </div>

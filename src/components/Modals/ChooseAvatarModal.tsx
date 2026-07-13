@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { addAvatarThunk } from "../../features/redux/user/userThunk";
-import { toast } from "sonner";
 import { resetUserSlice } from "../../features/redux/user/userSlice";
 import type { Avatar } from "../../Types/character";
 import { avatars } from "../../constants/avatar";
+import { showErrorToast, showSuccessToast } from "../../utils/toast";
 
 const ChooseAvatharModal = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
@@ -17,14 +17,14 @@ const ChooseAvatharModal = ({ onClose }: { onClose: () => void }) => {
 
   useEffect(() => {
     if (success) {
-      toast.success(message);
+      showSuccessToast("Awesome!", message);
       dispatch(resetUserSlice());
       onClose();
     }
     if (error) {
-      toast.error(error);
+      showErrorToast("Oops!", error);
     }
-  }, [dispatch, error, message, success]);
+  }, [dispatch, error, message, onClose, success]);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";

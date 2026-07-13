@@ -3,6 +3,7 @@ export type Character = {
   name: string;
   animal: string;
   image: string;
+  sadImage: string;
   intelligence: string;
   cardImage?: string;
 };
