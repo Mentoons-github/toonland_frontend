@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { XP_MESSAGES } from "../../constants/xpConstants";
 import type { UserXpHistory } from "../../Types/xpTypes";
 
@@ -9,6 +10,13 @@ interface Props {
 }
 
 const XpHistoryModal = ({ onClose, userXpHistroy, totalXp, level }: Props) => {
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, []);
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center px-5 bg-black/50 backdrop-blur-sm">
       <div className="relative bg-white rounded-[35px] w-[95%] max-w-lg max-h-[85vh] overflow-y-auto border-[6px] border-yellow-300 hide-scrollbar animate-[popup_.35s_ease]">

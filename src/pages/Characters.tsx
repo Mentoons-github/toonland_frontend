@@ -107,7 +107,10 @@ const Characters = () => {
         </div>
       </div>
       {showFavouriteModal && (
-        <FavouriteCharacterModal onClose={() => setShowFavouriteModal(false)} />
+        <FavouriteCharacterModal
+          alreadySelected={user?.favouriteCharacters}
+          onClose={() => setShowFavouriteModal(false)}
+        />
       )}
       {singinModal && <SignInModal onClose={() => setSigninModal(false)} />}
     </div>

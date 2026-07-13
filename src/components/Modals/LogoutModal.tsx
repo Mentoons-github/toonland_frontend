@@ -1,9 +1,12 @@
+import type { Character } from "../../Types/character";
+
 interface Props {
   onConfirm: () => void;
   onCancel: () => void;
+  favCharacter?: (Character | undefined)[];
 }
 
-const LogoutModal = ({ onConfirm, onCancel }: Props) => {
+const LogoutModal = ({ onConfirm, onCancel, favCharacter }: Props) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-5 bg-black/50 backdrop-blur-sm">
       {/* Backdrop floaters */}
@@ -26,7 +29,7 @@ const LogoutModal = ({ onConfirm, onCancel }: Props) => {
         style={{ fontFamily: "'Nunito', sans-serif" }}
       >
         {/* Sad face mascot */}
-        <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-10 animate-[bobSad_2.8s_ease-in-out_infinite]">
+        {/* <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-10 animate-[bobSad_2.8s_ease-in-out_infinite]">
           <svg
             width="82"
             height="82"
@@ -49,14 +52,12 @@ const LogoutModal = ({ onConfirm, onCancel }: Props) => {
               fill="url(#faceSheen)"
               opacity="0.25"
             />
-            {/* Eyes */}
             <circle cx="29" cy="37" r="7" fill="white" />
             <circle cx="53" cy="37" r="7" fill="white" />
             <circle cx="31" cy="37" r="4" fill="#2C2C2C" />
             <circle cx="55" cy="37" r="4" fill="#2C2C2C" />
             <circle cx="32" cy="35" r="1.5" fill="white" />
             <circle cx="56" cy="35" r="1.5" fill="white" />
-            {/* Sad mouth */}
             <path
               d="M30 54 Q41 48 52 54"
               stroke="#C08000"
@@ -64,7 +65,6 @@ const LogoutModal = ({ onConfirm, onCancel }: Props) => {
               strokeLinecap="round"
               fill="none"
             />
-            {/* Blush */}
             <ellipse
               cx="25"
               cy="49"
@@ -81,7 +81,6 @@ const LogoutModal = ({ onConfirm, onCancel }: Props) => {
               fill="#FFB0B0"
               opacity="0.6"
             />
-            {/* Worried brows */}
             <path
               d="M25 26 Q29 20 33 26"
               stroke="#FFCA50"
@@ -103,22 +102,40 @@ const LogoutModal = ({ onConfirm, onCancel }: Props) => {
               </radialGradient>
             </defs>
           </svg>
-        </div>
+        </div> */}
 
         {/* Card */}
         <div
-          className="rounded-[32px] bg-white px-7 pt-16 pb-6"
+          className="rounded-[32px] bg-white px-7 pt-5 pb-6"
           style={{
             border: "4px solid #A8D8FF",
             boxShadow: "0 8px 0 #70B8F0, 0 14px 36px rgba(0,0,0,0.10)",
           }}
         >
-          {/* Subtle card bg */}
-          <div className="absolute inset-0 rounded-[28px] bg-gradient-to-b from-[#F0F9FF] via-white to-[#FFF0FA] pointer-events-none" />
-
+          <div className="  absolute -top-14 left-1/2 -translate-x-1/2 z-10 animate-[bobSad_2.8s_ease-in-out_infinite]">
+            <div className="relative  p-3 animate-[bobSad_2.8s_ease-in-out_infinite]">
+              {favCharacter && favCharacter?.length > 0 ? (
+                <div className="w-32 h-32 rounded-full overflow-hidden bg-white shadow-lg border-4 border-yellow-300">
+                  <img
+                    src={favCharacter?.[0]?.sadImage}
+                    alt={favCharacter?.[0]?.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="w-32 h-32 rounded-full overflow-hidden bg-white shadow-lg border-4 border-yellow-300">
+                  <img
+                    src="/characters/fifi_sad.png"
+                    alt="Fifi"
+                    className="w-32 h-32 rounded-full object-contain "
+                  />
+                </div>
+              )}
+            </div>
+          </div>
           <div className="relative">
             <h2
-              className="text-[26px] font-extrabold text-[#1A5F9E] leading-tight mb-1"
+              className="text-[26px] font-extrabold text-[#1A5F9E] mt-10 leading-tight mb-1"
               style={{ fontFamily: "'Baloo 2', cursive" }}
             >
               Leaving so soon? 😢

@@ -8,7 +8,7 @@ export interface QuizType {
   _id: string;
   name: string;
   animal: string;
-  image: string;
+  image: string[];
   description: string[];
   questions: Questions[];
 }
