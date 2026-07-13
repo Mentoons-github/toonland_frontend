@@ -140,24 +140,30 @@ const Profile = () => {
                         autoFocus
                       />
 
-                      <div className="flex gap-2">
-                        <button
-                          onClick={handleSaveName}
-                          className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center transition"
-                        >
-                          <BiCheck className="text-white text-xl" />
-                        </button>
+                      {userEditLoading ? (
+                        <div className="flex items-center justify-center">
+                          <div className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></div>
+                        </div>
+                      ) : (
+                        <div className="flex gap-2">
+                          <button
+                            onClick={handleSaveName}
+                            className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center transition"
+                          >
+                            <BiCheck className="text-white text-xl" />
+                          </button>
 
-                        <button
-                          onClick={() => {
-                            setEditedName(user?.userName || "");
-                            setIsEditingName(false);
-                          }}
-                          className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center transition"
-                        >
-                          <BiX className="text-white text-xl" />
-                        </button>
-                      </div>
+                          <button
+                            onClick={() => {
+                              setEditedName(user?.userName || "");
+                              setIsEditingName(false);
+                            }}
+                            className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center transition"
+                          >
+                            <BiX className="text-white text-xl" />
+                          </button>
+                        </div>
+                      )}
                     </>
                   ) : (
                     <>
