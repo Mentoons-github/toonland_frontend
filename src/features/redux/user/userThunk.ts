@@ -2,7 +2,10 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import {
   addAvatarApi,
   addFavouriteCharactersApi,
+  block_unblockUserApi,
   editUserNameApi,
+  fetchSingleUserApi,
+  getAllUsersApi,
   getUserApi,
 } from "./userApi";
 import type { AxiosError } from "axios";
@@ -73,6 +76,60 @@ export const addFavouriteCharacterThunk = createAsyncThunk<
 
     return rejectWithValue(
       error?.response?.data?.message || "Failed to add favourite character",
+    );
+  }
+});
+
+// get all users
+export const getAllUsersThunk = createAsyncThunk<
+  User[],
+  void,
+  { rejectValue: string }
+>("user/allUsers", async (_, { rejectWithValue }) => {
+  try {
+    const res = await getAllUsersApi();
+    return res.data.users;
+  } catch (err) {
+    const error = err as AxiosError<{ message: string }>;
+
+    return rejectWithValue(
+      error?.response?.data?.message || "Failed to get all users",
+    );
+  }
+});
+
+// block unblock user
+export const block_unblockUserThunk = createAsyncThunk<
+  string,
+  string,
+  { rejectValue: string }
+>("user/block-unblock", async (userId, { rejectWithValue }) => {
+  try {
+    const res = await block_unblockUserApi(userId);
+    return res.data.message;
+  } catch (err) {
+    const error = err as AxiosError<{ message: string }>;
+
+    return rejectWithValue(
+      error?.response?.data?.message || "Failed to update block user",
+    );
+  }
+});
+
+// get single users
+export const fetchSingleUserThunk = createAsyncThunk<
+  User,
+  string,
+  { rejectValue: string }
+>("user/singleuser", async (userId, { rejectWithValue }) => {
+  try {
+    const res = await fetchSingleUserApi(userId);
+    return res.data.singleUser;
+  } catch (err) {
+    const error = err as AxiosError<{ message: string }>;
+
+    return rejectWithValue(
+      error?.response?.data?.message || "Failed to fetch single user",
     );
   }
 });

@@ -28,20 +28,12 @@ const ColoringBookModal = ({ onClose }: { onClose: () => void }) => {
 
         {/* Content */}
         <div className="text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-black text-[#FF6B6B]">
-            🎁 FREE Coloring Book!
+          <h2 className="text-3xl  font-black text-[#FF6B6B]">
+            🎁 FREE 3 Coloring Sheets !
           </h2>
-
-          <p className="mt-3 text-lg font-bold text-[#5B3A8E]">
-            Color your favorite ToonLand characters and create amazing artwork!
+          <p className="mt-3 text-lg text-[#5C4033] font-semibold">
+            Download your free coloring sheets and start coloring today! 🌈
           </p>
-
-          <div className="mt-4 space-y-2 text-left font-bold text-[#603913]">
-            <p>🎨 Meet your favorite ToonLand friends</p>
-            <p>🖍️ Fill them with amazing colors</p>
-            <p>⭐ Create your own colorful adventures</p>
-            <p>🌈 Every page is waiting for your imagination!</p>
-          </div>
 
           <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
             <button
@@ -53,7 +45,7 @@ const ColoringBookModal = ({ onClose }: { onClose: () => void }) => {
             </button>
 
             <a
-              href="/downloads/toonland-coloring-book.pdf"
+              href="/downloads/toonland-coloring-book-free.pdf"
               download="ToonLand-Coloring-Book.pdf"
               className="px-6 py-3 rounded-full bg-gradient-to-r from-[#FFD93D] to-[#FFB703] text-[#421E26] font-black border-4 border-white shadow-[0_4px_0_#E76F51] hover:scale-110 transition-all"
             >
