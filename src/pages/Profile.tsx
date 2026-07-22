@@ -88,18 +88,28 @@ const Profile = () => {
       <div className="max-w-7xl mx-auto bg-[#604B58] md:rounded-[30px] px-0 pb-10">
         <div className="relative w-full mb-20">
           <div
-            className="relative overflow-hidden h-[180px] md:h-[220px] bg-gradient-to-r from-[#483BA2] via-[#2132b1] to-[#381c71] shadow-2xl md:rounded-t-[30px]"
+            className="relative overflow-hidden h-45 md:h-55 bg-linear-to-r from-[#483BA2] via-[#2132b1] to-[#381c71] shadow-2xl md:rounded-t-[30px]"
             style={{
               clipPath:
                 "polygon(0% 0%,100% 0%,100% 100%,72% 100%,65% 78%,0% 78%)",
             }}
           >
-            <button
-              onClick={handleLogout}
-              className="absolute top-4 right-4 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full shadow-lg transition"
-            >
-              Logout
-            </button>
+            <div className="absolute top-4 right-4 space-x-4">
+              {user?.role === "admin" && (
+                <button
+                  onClick={() => navigate("/admin")}
+                  className=" bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full shadow-lg transition"
+                >
+                  Admin Panel
+                </button>
+              )}
+              <button
+                onClick={handleLogout}
+                className=" bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full shadow-lg transition"
+              >
+                Logout
+              </button>
+            </div>
           </div>
 
           <div className="absolute left-4 md:left-8 top-10 md:top-14 flex items-center gap-3 md:gap-8 w-[calc(100%-30px)] md:w-[calc(100%-64px)] ">
@@ -225,19 +235,6 @@ const Profile = () => {
                   </span>
                 </div>
               </div>
-
-              {/* Stat pills
-              <div className="flex gap-3 mt-5 flex-wrap">
-                <div className="bg-white/20 backdrop-blur-md rounded-xl px-4 py-2">
-                  ⭐ 1200 Stars
-                </div>
-                <div className="bg-white/20 backdrop-blur-md rounded-xl px-4 py-2">
-                  🏆 18 Badges
-                </div>
-                <div className="bg-white/20 backdrop-blur-md rounded-xl px-4 py-2">
-                  🔥 12 Day Streak
-                </div>
-              </div> */}
             </div>
           </div>
         </div>

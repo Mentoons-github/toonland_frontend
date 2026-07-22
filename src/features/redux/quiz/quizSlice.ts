@@ -1,7 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { QuizType, SubmittedQuizType } from "../../../Types/QuizTypes";
 import {
+  addNewQuizThunk,
   completedQuizThunk,
+  editQuizThunk,
   getQuizThunk,
   getSingleQuizThunk,
   submitQuizThunk,
@@ -97,6 +99,41 @@ const quizSlice = createSlice({
       state.completed = action.payload;
     });
     builder.addCase(completedQuizThunk.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload;
+    });
+
+    //admin add new quiz
+    builder.addCase(addNewQuizThunk.pending, (state) => {
+      state.loading = true;
+      state.error = null;
+    });
+    builder.addCase(addNewQuizThunk.fulfilled, (state, action) => {
+      state.loading = false;
+      state.message = action.payload.message;
+      state.quiz.push(action.payload.newQuiz);
+    });
+    builder.addCase(addNewQuizThunk.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload;
+    });
+
+    //admin edit quiz
+    builder.addCase(editQuizThunk.pending, (state) => {
+      state.loading = true;
+      state.error = null;
+    });
+    builder.addCase(editQuizThunk.fulfilled, (state, action) => {
+      state.loading = false;
+      state.message = action.payload.message;
+
+      state.quiz = state.quiz.map((quiz) =>
+        quiz._id === action.payload.updatedQuiz._id
+          ? action.payload.updatedQuiz
+          : quiz,
+      );
+    });
+    builder.addCase(editQuizThunk.rejected, (state, action) => {
       state.loading = false;
       state.error = action.payload;
     });

@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { sendOtpThunk } from "../../features/redux/auth/authThunk";
 import type { RegisterPayload } from "../../Types/authTypes";
-import { toast } from "sonner";
 import { resetAuthSlice } from "../../features/redux/auth/authSlice";
+import { showErrorToast, showSuccessToast } from "../../utils/toast";
 
 const Lottie = (
   LottieModule as unknown as {
@@ -39,7 +39,7 @@ const SignUp = () => {
 
   useEffect(() => {
     if (success) {
-      toast.success(message);
+      showSuccessToast("Wow", message);
       navigate("/auth/verify-otp", {
         replace: true,
         state: { userData: user },
@@ -47,10 +47,10 @@ const SignUp = () => {
       dispatch(resetAuthSlice());
     }
     if (sendOtpError) {
-      toast.error(sendOtpError);
+      showErrorToast("Oops", sendOtpError);
       dispatch(resetAuthSlice());
     }
-  }, [success, sendOtpError, navigate, message, dispatch]);
+  }, [success, sendOtpError, navigate, message, dispatch, user]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;

@@ -2,7 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 import {
   addAvatarThunk,
   addFavouriteCharacterThunk,
+  block_unblockUserThunk,
   editUserNameThunk,
+  fetchSingleUserThunk,
+  getAllUsersThunk,
   getUserThunk,
 } from "./userThunk";
 import type { User } from "../../../Types/userTypes";
@@ -12,6 +15,7 @@ type AuthState = {
   user: User | null;
   loading: boolean;
   userFetchError: string | null | undefined;
+  initialized: boolean;
   error: string | null | undefined;
   success: boolean;
   message: string;
@@ -19,12 +23,18 @@ type AuthState = {
   userEditError: string | null | undefined;
   userEditLoading: boolean;
   userEditSuccess: boolean;
+  allUsers: User[];
+  allUserLoading: boolean;
+  blockUserLoading: boolean;
+  singleUser: User | null;
+  singleUserLoading: boolean;
 };
 
 const initialState: AuthState = {
   user: null,
   loading: false,
   userFetchError: null,
+  initialized: false,
   error: null,
   success: false,
   message: "",
@@ -32,6 +42,11 @@ const initialState: AuthState = {
   userEditError: null,
   userEditLoading: false,
   userEditSuccess: false,
+  allUsers: [],
+  allUserLoading: false,
+  blockUserLoading: false,
+  singleUser: null,
+  singleUserLoading: false,
 };
 
 const userSlice = createSlice({
@@ -54,6 +69,8 @@ const userSlice = createSlice({
       state.userEditError = null;
       state.userEditLoading = false;
       state.userEditSuccess = false;
+      state.allUserLoading = false;
+      state.blockUserLoading = false;
     },
     clearUser: (state) => {
       state.user = null;
@@ -67,6 +84,7 @@ const userSlice = createSlice({
     });
     builder.addCase(getUserThunk.fulfilled, (state, action) => {
       state.loading = false;
+      state.initialized = true;
       state.user = action.payload.data;
       if (action.payload.xp) {
         state.xpReward = action.payload.xp;
@@ -74,6 +92,7 @@ const userSlice = createSlice({
     });
     builder.addCase(getUserThunk.rejected, (state, action) => {
       state.loading = false;
+      state.initialized = true;
       state.userFetchError = action.payload;
     });
 
@@ -138,6 +157,53 @@ const userSlice = createSlice({
     builder.addCase(addFavouriteCharacterThunk.rejected, (state, action) => {
       state.loading = false;
       state.error = action.payload;
+    });
+
+    // get all user
+    builder.addCase(getAllUsersThunk.pending, (state) => {
+      state.allUserLoading = true;
+      state.userFetchError = null;
+    });
+    builder.addCase(getAllUsersThunk.fulfilled, (state, action) => {
+      state.allUserLoading = false;
+      state.allUsers = action.payload;
+    });
+    builder.addCase(getAllUsersThunk.rejected, (state, action) => {
+      state.allUserLoading = false;
+      state.userFetchError = action.payload;
+    });
+
+    //block-unblock
+    builder.addCase(block_unblockUserThunk.pending, (state) => {
+      state.blockUserLoading = true;
+    });
+    builder.addCase(block_unblockUserThunk.fulfilled, (state, action) => {
+      state.blockUserLoading = false;
+      state.message = action.payload;
+      const userId = action.meta.arg;
+      const user = state.allUsers.find((user) => user._id === userId);
+      if (user) {
+        user.isBlocked = !user.isBlocked;
+      }
+      state.success = true;
+    });
+    builder.addCase(block_unblockUserThunk.rejected, (state, action) => {
+      state.blockUserLoading = false;
+      state.error = action.payload;
+    });
+
+    //fetch single user
+    builder.addCase(fetchSingleUserThunk.pending, (state) => {
+      state.singleUserLoading = true;
+      state.userFetchError = null;
+    });
+    builder.addCase(fetchSingleUserThunk.fulfilled, (state, action) => {
+      state.singleUserLoading = false;
+      state.singleUser = action.payload;
+    });
+    builder.addCase(fetchSingleUserThunk.rejected, (state, action) => {
+      state.singleUserLoading = false;
+      state.userFetchError = action.payload;
     });
   },
 });

@@ -10,6 +10,7 @@ import {
 import { toast } from "sonner";
 import { getUserThunk } from "../../features/redux/user/userThunk";
 import { setXpReward } from "../../features/redux/user/userSlice";
+import { showErrorToast, showSuccessToast } from "../../utils/toast";
 
 const VerifyOtp = () => {
   const navigate = useNavigate();
@@ -31,10 +32,13 @@ const VerifyOtp = () => {
         if (registerUserThunk.fulfilled.match(result)) {
           dispatch(setXpReward(result.payload.xp));
           await dispatch(getUserThunk());
-          toast.success(result.payload.message);
+          showSuccessToast("Wow", result.payload.message);
           navigate("/", { replace: true, state: { fromRegister: true } });
         } else {
-          toast.error((result.payload as string) || "Registration failed");
+          showErrorToast(
+            "Oops",
+            (result.payload as string) || "Registration failed",
+          );
         }
       }
     };
@@ -42,7 +46,7 @@ const VerifyOtp = () => {
     registerUser();
 
     if (verifyOtpError) {
-      toast.error(verifyOtpError);
+      showErrorToast("Oops", verifyOtpError);
     }
   }, [otpSuccess, userData, verifyOtpError, dispatch, navigate]);
 

@@ -4,10 +4,10 @@ import * as LottieModule from "lottie-react";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { loginUserThunk } from "../../features/redux/auth/authThunk";
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
 import { resetAuthSlice } from "../../features/redux/auth/authSlice";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { getUserThunk } from "../../features/redux/user/userThunk";
+import { showErrorToast, showSuccessToast } from "../../utils/toast";
 
 const Lottie = (
   LottieModule as unknown as {
@@ -32,13 +32,13 @@ const SignIn = () => {
 
   useEffect(() => {
     if (success) {
-      toast.success(message);
+      showSuccessToast("Wow", message);
       dispatch(resetAuthSlice());
       dispatch(getUserThunk());
       navigate("/", { replace: true });
     }
     if (error) {
-      toast.error(error);
+      showErrorToast("Oops", error);
     }
   }, [success, error, navigate, message, dispatch]);
 

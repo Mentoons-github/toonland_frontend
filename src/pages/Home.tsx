@@ -44,6 +44,7 @@ const Home = () => {
   const LandItems = [
     { title: "Take a Tour", url: "tour" },
     { title: "Meet Our Characters", url: "characters" },
+    { title: "Products", url: "products" },
     { title: "Read Our Comics", url: "comics" },
     { title: "Listen Our Music", url: "music" },
     { title: "Take Our Quiz", url: "quiz" },
@@ -239,13 +240,13 @@ const Home = () => {
         </div>
 
         <div className="mb-6 space-y-6">
-          <div className="flex justify-center gap-3 md:gap-6 lg:gap-10">
-            {LandItems.slice(0, 2).map((item, index) => (
+          <div className="flex justify-center gap-3 md:gap-6 lg:gap-4">
+            {LandItems.slice(0, 3).map((item, index) => (
               <button
                 key={item.url}
                 onClick={() => navigate(`/${item.url}`)}
                 className={`
-          ${index === 0 ? "bg-[#FFD93D]" : "bg-[#FF8FAB]"}
+          ${index === 0 ? "bg-[#FFD93D]" : index === 1 ? "bg-[#4ECDC4]" : "bg-[#FF8FAB]"}
           hover:scale-110 transition-all duration-300 border-[5px] border-[#421E26] rounded-full px-3 md:px-6 lg:px-10 py-2 md:py-3 lg:py-5 md:text-lg font-bold text-[#421E26] shadow-[8px_8px_0px_#421E26] hover:-translate-y-2
         `}
               >
@@ -256,7 +257,7 @@ const Home = () => {
 
           {/* Second Row */}
           <div className="flex justify-center gap-3 md:gap-6 lg:gap-8 ">
-            {LandItems.slice(2).map((item, index) => (
+            {LandItems.slice(3).map((item, index) => (
               <button
                 key={item.url}
                 onClick={() => navigate(`/${item.url}`)}
@@ -265,7 +266,7 @@ const Home = () => {
               index === 0
                 ? "bg-[#95E1D3]"
                 : index === 1
-                  ? "bg-[#A8E6CF]"
+                  ? "bg-[#cc91e3]"
                   : "bg-[#FFCC70]"
             }  hover:scale-110  transition-all  duration-300 leading-5 md:leading-normal border-[5px]  border-[#421E26]  rounded-full px-2 md:px-6 lg:px-8 py-2 md:py-3 lg:py-4  md:text-lg lg:text-xl font-bold  text-[#421E26]  shadow-[8px_8px_0px_#421E26]  hover:-translate-y-2
             `}

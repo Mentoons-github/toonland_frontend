@@ -13,6 +13,14 @@ export interface QuizType {
   questions: Questions[];
 }
 
+export interface addQuizPayload {
+  name: string;
+  animal: string;
+  image: string[];
+  description: string[];
+  questions: Questions[];
+}
+
 export interface SubmittedQuizType {
   _id: string;
   userId: string;

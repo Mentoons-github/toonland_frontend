@@ -1,12 +1,18 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import {
+  addNewQuizApi,
   completedQuizApi,
+  editQuizApi,
   getQuizApi,
   getSingleQuizApi,
   submitQuizApi,
 } from "./quizApi";
 import type { AxiosError } from "axios";
-import type { QuizType, SubmittedQuizType } from "../../../Types/QuizTypes";
+import type {
+  addQuizPayload,
+  QuizType,
+  SubmittedQuizType,
+} from "../../../Types/QuizTypes";
 import type { XpData } from "../../../Types/xpTypes";
 
 export const getQuizThunk = createAsyncThunk<
@@ -72,6 +78,40 @@ export const completedQuizThunk = createAsyncThunk<
     const error = err as AxiosError<{ message: string }>;
     return rejectWithValue(
       error?.response?.data?.message || "Failed to fetch submitted quiz",
+    );
+  }
+});
+
+//add new quiz
+export const addNewQuizThunk = createAsyncThunk<
+  { message: string; newQuiz: QuizType },
+  addQuizPayload,
+  { rejectValue: string }
+>("quiz/add", async (addQuizPayload, { rejectWithValue }) => {
+  try {
+    const res = await addNewQuizApi(addQuizPayload);
+    return res.data;
+  } catch (err) {
+    const error = err as AxiosError<{ message: string }>;
+    return rejectWithValue(
+      error?.response?.data?.message || "Failed to add new quiz",
+    );
+  }
+});
+
+//edit quiz
+export const editQuizThunk = createAsyncThunk<
+  { message: string; updatedQuiz: QuizType },
+  { quizId: string; quizData: addQuizPayload },
+  { rejectValue: string }
+>("quiz/edit", async ({ quizId, quizData }, { rejectWithValue }) => {
+  try {
+    const res = await editQuizApi(quizId, quizData);
+    return res.data;
+  } catch (err) {
+    const error = err as AxiosError<{ message: string }>;
+    return rejectWithValue(
+      error?.response?.data?.message || "Failed to edit quiz",
     );
   }
 });
